@@ -1,0 +1,15 @@
+name = "calc"
+version = "0.1.0"
+arch = "x86_64"
+
+[[dependencies]]
+name = "machos-base"
+version = ">=0.9.5"
+
+[[files]]
+path = "/bin/calc"
+mode = 0o755
+
+[[files]]
+path = "/usr/share/licenses/calc/LICENSE"
+mode = 0o644
