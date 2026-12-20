@@ -1,5 +1,5 @@
 name = "neofetch"
-version = "0.1.0"
+version = "0.1.1"
 arch = "x86_64"
 
 [[dependencies]]
@@ -12,4 +12,16 @@ mode = 0o755
 
 [[files]]
 path = "/usr/share/licenses/neofetch/LICENSE"
+mode = 0o644
+
+[[files]]
+path = "/usr/share/wiki/neofetch.txt"
+mode = 0o644
+
+[[files]]
+path = "/usr/share/wiki/neofetch.links"
+mode = 0o644
+
+[[files]]
+path = "/usr/share/wiki/index.d/neofetch.tsv"
 mode = 0o644

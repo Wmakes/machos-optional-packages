@@ -1,0 +1,27 @@
+name = "mach"
+version = "8.19.2"
+arch = "x86_64"
+
+[[dependencies]]
+name = "machos-base"
+version = ">=0.9.7"
+
+[[files]]
+path = "/bin/mach"
+mode = 0o755
+
+[[files]]
+path = "/usr/share/licenses/mach/LICENSE"
+mode = 0o644
+
+[[files]]
+path = "/usr/share/wiki/mach.txt"
+mode = 0o644
+
+[[files]]
+path = "/usr/share/wiki/mach.links"
+mode = 0o644
+
+[[files]]
+path = "/usr/share/wiki/index.d/mach.tsv"
+mode = 0o644

@@ -1,0 +1,48 @@
+diff --git a/mach.toml b/mach.toml
+index ee35bc7..0aa13cd 100644
+--- a/mach.toml
++++ b/mach.toml
+@@ -10,6 +10,15 @@ arch = "x86_64"
+ sys  = "linux"
+ abi = "sysv64"
+ 
++[target.machos]
++arch = "x86_64"
++isa = "x86-64"
++sys = "freestanding"
++abi = "sysv64"
++of = "elf"
++base = 0x400000
++platform = "machos"
++
+ [target.linux-aarch64]
+ arch = "aarch64"
+ sys  = "linux"
+@@ -102,9 +111,7 @@ arch = ["*"]
+ abi = ["*"]
+ 
+ [dep.std]
+-git = "https://github.com/briar-systems/mach-std"
+-version = "^10.20.1"
+-pin = "13b11f4cc8433071f3b7123761e3178fe5376b8f"
++path = "../../../MachOS/deps/machos-std"
+ 
+ [dep.loom]
+ git = "https://github.com/briar-systems/loom"
+diff --git a/src/lsp/image.mach b/src/lsp/image.mach
+index 9bf6eed..5402548 100644
+--- a/src/lsp/image.mach
++++ b/src/lsp/image.mach
+@@ -102,6 +102,12 @@ $or ($mach.build.sys == $mach.sys.windows) {
+         ret false;
+     }
+ }
++$or ($mach.build.sys == $mach.sys.freestanding && $mach.build.platform == "machos") {
++    # MachOS does not yet expose the loaded executable's path.
++    pub fun resolve(alloc: *Allocator, out: *Image) bool {
++        ret false;
++    }
++}
+ $or {
+     $error("mach.lsp.image: unsupported system");
+ }

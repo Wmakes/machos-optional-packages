@@ -157,7 +157,7 @@ fun run(argc: u64, argv: **u8) u64 {
     end_line();
     var k: u64 = io.len(user) + 1 + io.len(?host[0]);
     for (k > 0) {
-        add("-\0");
+        addn("-\0", 1);
         k = k - 1;
     }
     end_line();
