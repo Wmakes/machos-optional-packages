@@ -1,5 +1,5 @@
 diff --git a/mach.toml b/mach.toml
-index ee35bc7..0aa13cd 100644
+index ec87ab1..6b864d4 100644
 --- a/mach.toml
 +++ b/mach.toml
 @@ -10,6 +10,15 @@ arch = "x86_64"
@@ -23,8 +23,8 @@ index ee35bc7..0aa13cd 100644
  
  [dep.std]
 -git = "https://github.com/briar-systems/mach-std"
--version = "^10.20.1"
--pin = "13b11f4cc8433071f3b7123761e3178fe5376b8f"
+-version = "^11.10.0"
+-pin = "c1e025837602915aa3038a8c19867d377c8e1ca7"
 +path = "../../../MachOS/deps/machos-std"
  
  [dep.loom]

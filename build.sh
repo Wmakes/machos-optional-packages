@@ -29,12 +29,13 @@ build_wiki() {
 for package in "$@"; do
     if [ "$package" = mach ]; then
         source="mach/source"
-        pin="2058f7ff5411a7e0345a8e31369157610792bba2"
+        version="8.24.10"
+        pin="84f66c1a2a7a1f3c82a54ed1ca5b7e8d110aefc8"
         if [ ! -d "$source/.git" ]; then
-            git clone --depth 1 --branch v8.19.2 https://github.com/briar-systems/mach.git "$source"
+            git clone --depth 1 --branch "v$version" https://github.com/briar-systems/mach.git "$source"
         fi
-        [ "$(git -C "$source" rev-parse HEAD)" = "$pin" ] || { echo "build.sh: mach source is not v8.19.2" >&2; exit 1; }
-        patch="mach/patches/mach-8.19.2-machos.patch"
+        [ "$(git -C "$source" rev-parse HEAD)" = "$pin" ] || { echo "build.sh: mach source is not v$version" >&2; exit 1; }
+        patch="mach/patches/mach-$version-machos.patch"
         if git -C "$source" apply --reverse --check "../../$patch" 2>/dev/null; then
             : # already patched
         elif git -C "$source" apply --check "../../$patch" 2>/dev/null; then
@@ -50,7 +51,7 @@ for package in "$@"; do
         install -m 755 "$source/out/machos/$PROFILE/bin/mach" "$stage/bin/mach"
         install -m 644 "$source/LICENSE" "$stage/usr/share/licenses/mach/LICENSE"
         build_wiki mach "$stage"
-        output="out/packages/mach-8.19.2-x86_64.mpa"
+        output="out/packages/mach-$version-x86_64.mpa"
         python3 "$PACKER" pack --manifest mach/package.toml --root "$stage" --output "$output"
         echo "$output"
         continue

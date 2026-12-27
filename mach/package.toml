@@ -1,5 +1,5 @@
 name = "mach"
-version = "8.19.2"
+version = "8.24.10"
 arch = "x86_64"
 
 [[dependencies]]

@@ -1,6 +1,6 @@
 # Mach compiler
 
-`mach` builds Mach language projects. This optional package supplies Mach 8.19.2 for building programs directly on MachOS.
+`mach` builds Mach language projects. This optional package supplies Mach 8.24.10 for building programs directly on MachOS.
 
 ## Build a project
 
